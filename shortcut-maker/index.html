@@ -1,0 +1,107 @@
+<!doctype html><html lang="sq"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shortcut Maker • NIKA APPS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#152c4d,transparent 70%),#061329;color:white;font:16px system-ui,sans-serif;min-height:100vh}main{width:min(960px,92%);margin:auto;padding:24px 0}header,h1,nav,.row{display:flex;align-items:center;gap:12px}header{justify-content:space-between}a{color:white;text-decoration:none;font-size:21px;font-weight:850}em{color:#62eab9;font-style:normal}button,input,.pick{font:inherit;color:white;border:1px solid #536987;border-radius:12px;background:#192f4d;padding:13px;width:100%;min-width:0}button,.pick{cursor:pointer;font-weight:650}button:hover,.pick:hover{background:#285283}button:focus-visible,.pick:focus-within,input:focus{outline:3px solid #62eab9}header button{padding:6px 12px;width:auto;color:#62eab9}h1{font-size:clamp(24px,5vw,38px);letter-spacing:-1px;margin:24px 0}small{display:inline-block;font-size:14px;background:#0965ed;padding:5px 10px;border-radius:9px;letter-spacing:0}section{display:grid;grid-template-columns:1fr 1fr;gap:32px}article{min-width:0}nav{gap:0;background:#192f4d;border-radius:12px}nav button{border:none;background:none}button.on,#make{background:#0965ed;border-color:#4598ff}label{display:block;font-weight:650;margin:16px 0 0}input{margin-top:7px;font-weight:400}input::placeholder{color:#a0b3cf}.pick{text-align:center;border-style:dashed;padding:12px 3px;position:relative;overflow:hidden}.pick input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer;margin:0}.pick b{display:block;font-size:22px;color:#62eab9}canvas{display:block;width:100%;border-radius:14px;border:1px solid #637ea0}#icon{width:52px;border-radius:10px}h2{font-size:18px;margin:12px 0}#make{margin-top:18px;font-size:17px;padding:16px}#make:disabled{opacity:.6}#msg{color:#70f4c6;font-weight:600;overflow-wrap:anywhere}p,footer{font-size:14px;line-height:1.55;color:#bbcee8}footer{margin:22px 0;text-align:center}#clear{background:none;width:auto;font-size:13px;padding:6px 10px;margin-left:auto}.row{min-width:0}#again{font-size:15px;text-decoration:underline} @media(max-width:680px){section{grid-template-columns:1fr;gap:14px}main{padding-top:14px}h1{margin:17px 0}#banner{max-width:380px;margin:auto}label{margin-top:12px}input,button{padding:11px}}
+</style>
+<main><header><a id=back href="../index.html">‹ &nbsp; NIKA <em>APPS</em></a><button id=lang></button></header>
+<h1>Shortcut Maker <small>Online</small></h1>
+<section><article><nav><button id=web></button><button id=app></button></nav>
+<label><span id=nm></span><input id=title maxlength=32 placeholder="Nika Apps"></label>
+<label><span id=dest></span><input id=target autocomplete=off autocapitalize=none spellcheck=false maxlength=2048></label>
+<div class=row><label class=pick><b>＋</b>Logo 1:1<input type=file id=logo accept="image/png,image/jpeg,image/webp"></label><label class=pick><b>＋</b>Banner 16:9<input type=file id=wide accept="image/png,image/jpeg,image/webp"></label></div>
+<p id=hint></p></article>
+<article><div class=row style="margin-bottom:12px"><canvas id=icon width=192 height=192></canvas><h2 id=preview></h2><button id=clear></button></div>
+<canvas id=banner width=640 height=360></canvas><button id=make></button><div id=msg role=status></div><a hidden id=again></a><p id=note></p></article></section>
+<footer>By Andi Nika &nbsp; · &nbsp; NIKA APPS</footer></main>
+<script>
+const template={"AndroidManifest.xml": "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CAAAEBwAAAARAAAABQAAAP////8IAAAQHQAAAAMBEAAYAAAAAgAAAP//////////GwAAAAIBEABMAAAAAwAAAP//////////HAAAABQAFAACAAAAAAAAABEAAAAGAAAAHQAAAAgAAAMdAAAAEQAAAAcAAAD/////CAAAEgAAAAADARAAGAAAAAMAAAD//////////xwAAAACARAAiAAAAAQAAAD//////////x4AAAAUABQABQAAAAAAAAARAAAACwAAAP////8IAAABVQADAREAAAAIAAAAHwAAAAgAAAMfAAAAEQAAAAkAAAD/////CAAAAQEAAn8RAAAADAAAAP////8IAAASAAAAABEAAAAKAAAA/////wgAAAEAAAJ/AgEQAHQAAAAFAAAA//////////8gAAAAFAAUAAQAAAAAAAAAEQAAAAYAAAAhAAAACAAAAyEAAAARAAAADQAAAP////8IAAAS/////xEAAAAPAAAA/////wgAABL/////EQAAAA4AAAD/////CAAAEv////8CARAAJAAAAAYAAAD//////////yIAAAAUABQAAAAAAAAAAAACARAAOAAAAAYAAAD//////////yMAAAAUABQAAQAAAAAAAAARAAAABgAAACQAAAAIAAADJAAAAAMBEAAYAAAABgAAAP//////////IwAAAAIBEAA4AAAABgAAAP//////////JQAAABQAFAABAAAAAAAAABEAAAAGAAAAJgAAAAgAAAMmAAAAAwEQABgAAAAGAAAA//////////8lAAAAAgEQADgAAAAGAAAA//////////8lAAAAFAAUAAEAAAAAAAAAEQAAAAYAAAAnAAAACAAAAycAAAADARAAGAAAAAYAAAD//////////yUAAAADARAAGAAAAAYAAAD//////////yIAAAADARAAGAAAAAcAAAD//////////yAAAAADARAAGAAAAAcAAAD//////////x4AAAADARAAGAAAAAcAAAD//////////xYAAAABARAAGAAAAAcAAAD/////EAAAABEAAAA=", "resources.arsc": "AgAMAKQCAAABAAAAAQAcAGgAAAACAAAAAAAAAAABAAAkAAAAAAAAAAAAAAAjAAAAICByZXMvZHJhd2FibGUtbm9kcGktdjQvYmFubmVyLnBuZwAeHnJlcy9kcmF3YWJsZS1ub2RwaS12NC9pY29uLnBuZwAAAiABMAIAAH8AAABhAGwALgBuAGkAawBhAC4AbABpAG4AawAuAHgAMAAwADAAMAAwADAAMAAwADAAMAAwADAAMAAwADAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAEAAAIAAABYAQAAAgAAAAAAAAABABwAOAAAAAIAAAAAAAAAAAEAACQAAAAAAAAAAAAAAAcAAAAEBGF0dHIACAhkcmF3YWJsZQAAAAEAHAA0AAAAAgAAAAAAAAAAAQAAJAAAAAAAAAAAAAAACQAAAAYGYmFubmVyAAQEaWNvbgACAhAAEAAAAAEAAAAAAAAAAgIQABgAAAACAAAAAgAAAAAAAAAAAAAAAQJUAHwAAAACAAAAAgAAAFwAAABAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAIAAAAAAAAAAgAAAMAAAAACAAAAAEAAAAIAAADAQAAAA==", "classes.dex": "ZGV4CjAzOQA0mocUPBjJs68dba8TCPeGul36ilFdOEwACQAAcAAAAHhWNBIAAAAAAAAAAGwIAAAvAAAAcAAAABIAAAAsAQAADwAAAHQBAAAAAAAAAAAAABYAAAAoAgAAAQAAANgCAAAIBgAA+AIAAKoEAACyBAAA3wQAAOIEAAAhBQAAJAUAACgFAAAsBQAAMgUAAEcFAABfBQAAegUAAJQFAAC5BQAA3QUAAPAFAAAFBgAAHQYAADgGAABPBgAAaQYAAIAGAACUBgAAqwYAALYGAAC5BgAAvQYAAMIGAADFBgAAzwYAAN4GAAD6BgAAAQcAAA4HAAAWBwAAIQcAADwHAABfBwAAcgcAAHwHAACGBwAAjAcAAJMHAACgBwAAqQcAAK8HAAC+BwAAAgAAAAgAAAAJAAAACgAAAAsAAAAMAAAADQAAAA4AAAAPAAAAEAAAABEAAAASAAAAEwAAABQAAAAVAAAAFgAAABgAAAAbAAAABQAAAAQAAABoBAAABgAAAAQAAABwBAAABAAAAAUAAAAAAAAABAAAAAYAAAAAAAAABgAAAAcAAABwBAAABwAAAAkAAAB4BAAABgAAAAsAAABwBAAABAAAAA4AAAAAAAAAGAAAABAAAAAAAAAAGQAAABAAAACEBAAAGQAAABAAAACMBAAAGQAAABAAAACUBAAAGgAAABAAAACcBAAAGQAAABAAAACkBAAAGwAAABEAAAAAAAAAAQAIAAAAAAABAAgAIQAAAAEAAwAiAAAAAQACACUAAAABAAoAJwAAAAEACQAtAAAAAgAIAAAAAAACAAoAJwAAAAQADAAAAAAABAAAABwAAAAFAAEAIwAAAAUAAQAkAAAABgAGACgAAAAHAAQAKQAAAAkABQAmAAAACQAIACwAAAAKAAsAAAAAAAoACAAfAAAACgAOACoAAAAKAAcAKwAAAA0ACAAAAAAADwANAB0AAAABAAAAAQAAAAIAAAAAAAAAFwAAAAAAAABdCAAAAAAAAAEAAQABAAAATAQAAAQAAABwEAYAAAAOAAcAAgADAAYAUAQAAHkAAABvIAcAZQASBhIAIgEKAG4QAgAFAAwCGgMgAG4gDAAyAAwCcCAQACEAbhASAAEACgJuEBMAAQAMA24QEgABAAoGOAIOACICBAAaBB4AcRANAAMADANwMAgAQgMoE24QAwAFAAwCbiALADIADAI5AgoAbhADAAUADAJuIAoAMgAMAjgCDwAVAwAQbiAJADIADAJuIAUAJQBuEBEAAQAoJyIADQBwEBQAAAAnAA0AbhARAAEAJwANATgACAAyEAcAbiAVABAAKAIHECcADQA4BgUAGgYBACgDGgYDABIQcTAOAGUADAZuEA8ABgBuEAEABQAOAAAABQAAAA8AAQAUAAAANwADAEsAAAADAAEATwAAAAYAAwBWAAAABAABAF8AAAAGAAUAAwBaAFUBDWUFAA4ABwEADjwBEQ/D4QESDy2WSGoBIA88AAAAAQAAAAAAAAABAAAADgAAAAMAAAADAAwAAAAAAAEAAAAEAAAAAQAAAAgAAAABAAAACwAAAAIAAAAOAAcAAQAAAA8ABjxpbml0PgArQ2hlY2sgdGhhdCB0aGUgYXBwIG9yIGJyb3dzZXIgaXMgaW5zdGFsbGVkLgABSQA6S29udHJvbGxvIG7Dq3NlIGFwbGlrYWNpb25pIG9zZSBzaGZsZXR1ZXNpIMOrc2h0w6sgaW5zdGFsdWFyLgABTAACTEkAAkxMAARMTExJABNMYWwvbmlrYS9saW5rL09wZW47ABZMYW5kcm9pZC9hcHAvQWN0aXZpdHk7ABlMYW5kcm9pZC9jb250ZW50L0NvbnRleHQ7ABhMYW5kcm9pZC9jb250ZW50L0ludGVudDsAI0xhbmRyb2lkL2NvbnRlbnQvcG0vUGFja2FnZU1hbmFnZXI7ACJMYW5kcm9pZC9jb250ZW50L3Jlcy9Bc3NldE1hbmFnZXI7ABFMYW5kcm9pZC9uZXQvVXJpOwATTGFuZHJvaWQvb3MvQnVuZGxlOwAWTGFuZHJvaWQvd2lkZ2V0L1RvYXN0OwAZTGphdmEvaW8vRGF0YUlucHV0U3RyZWFtOwAVTGphdmEvaW8vSW5wdXRTdHJlYW07ABhMamF2YS9sYW5nL0NoYXJTZXF1ZW5jZTsAFUxqYXZhL2xhbmcvRXhjZXB0aW9uOwASTGphdmEvbGFuZy9TdHJpbmc7ABVMamF2YS9sYW5nL1Rocm93YWJsZTsACU9wZW4uamF2YQABVgACVkwAA1ZMTAABWgAIYWRkRmxhZ3MADWFkZFN1cHByZXNzZWQAGmFuZHJvaWQuaW50ZW50LmFjdGlvbi5WSUVXAAVjbG9zZQALZGVzdGluYXRpb24ABmZpbmlzaAAJZ2V0QXNzZXRzABlnZXRMYXVuY2hJbnRlbnRGb3JQYWNrYWdlACFnZXRMZWFuYmFja0xhdW5jaEludGVudEZvclBhY2thZ2UAEWdldFBhY2thZ2VNYW5hZ2VyAAhtYWtlVGV4dAAIb25DcmVhdGUABG9wZW4ABXBhcnNlAAtyZWFkQm9vbGVhbgAHcmVhZFVURgAEc2hvdwANc3RhcnRBY3Rpdml0eQCcAX5+RDh7ImJhY2tlbmQiOiJkZXgiLCJjb21waWxhdGlvbi1tb2RlIjoiZGVidWciLCJoYXMtY2hlY2tzdW1zIjpmYWxzZSwibWluLWFwaSI6MjgsInNoYS0xIjoiYWJhYWI0NjliNWViZDRkZDJiYjkxYmEwZWQ2ZjQ1Mjc3ZmFhZTRjYSIsInZlcnNpb24iOiI4LjYuMi1kZXYifQAAAAEBAIGABPgFBAGQBgAMAAAAAAAAAAEAAAAAAAAAAQAAAC8AAABwAAAAAgAAABIAAAAsAQAAAwAAAA8AAAB0AQAABQAAABYAAAAoAgAABgAAAAEAAADYAgAAASAAAAIAAAD4AgAAAyAAAAIAAABMBAAAARAAAAgAAABoBAAAAiAAAC8AAACqBAAAACAAAAEAAABdCAAAABAAAAEAAABsCAAA"};
+const bytes=(...xs)=>new Uint8Array(xs),cat=(...parts)=>{let a=new Uint8Array(parts.reduce((n,x)=>n+x.length,0)),p=0;for(let x of parts){a.set(x,p);p+=x.length}return a},le=n=>bytes(n,n>>>8,n>>>16,n>>>24),short=n=>le(n).slice(0,2),long=n=>cat(le(n),le(0)),lp=x=>cat(le(x.length),x),ascii=s=>new TextEncoder().encode(s),utf16=s=>new Uint8Array(Uint16Array.from(s.split(''),c=>c.charCodeAt(0)).buffer);
+function patch(data,old,val,label=false){
+ const a=utf16(old),v=utf16(val);
+ outer:for(let i=0;i<=data.length-a.length;i++){
+ for(let j=0;j<a.length;j++)if(data[i+j]!=a[j])continue outer;
+ data.fill(0,i,i+a.length);data.set(v,i);if(label)data[i-2]=val.length;return}
+ throw Error('Template');
+}
+function mutf(s){let a=[];for(let i=0;i<s.length;i++){let n=s.charCodeAt(i);if(n<128&&n)a.push(n);else if(n<2048)a.push(192|(n>>6),128|(n&63));else a.push(224|(n>>12),128|((n>>6)&63),128|(n&63))}return cat(bytes(a.length>>8,a.length),new Uint8Array(a))}
+function crc(data){let c=-1;for(let x of data){c^=x;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}return ~c}
+const sha=async x=>new Uint8Array(await crypto.subtle.digest('SHA-256',x));
+async function digest(parts){
+ let hashes=[];
+ for(let x of parts)for(let i=0;i<x.length;i+=1048576){
+ let b=x.subarray(i,i+1048576);hashes.push(await sha(cat(bytes(165),lp(b))))}
+ return sha(cat(bytes(90),le(hashes.length),...hashes))
+}
+function der(tag,...parts){let a=cat(...parts),n=a.length;return cat(bytes(tag),n<128?bytes(n):n<256?bytes(129,n):bytes(130,n>>8,n),a)}
+async function signApk(files){
+ let local=[],central=[],off=0;
+ for(let [path,data] of Object.entries(files)){
+ let name=ascii(path),pad=(4-(off+30+name.length)%4)%4,extra=pad?cat(short(0xcafe),short(pad),new Uint8Array(pad)):bytes();
+ let common=cat(short(20),short(0),short(0),short(0),short(33),le(crc(data)),le(data.length),le(data.length),short(name.length));
+ let file=cat(le(0x04034b50),common,short(extra.length),name,extra,data);
+ local.push(file);central.push(cat(le(0x02014b50),short(20),common,new Uint8Array(12),le(off),name));off+=file.length;
+ }
+ let body=cat(...local),cd=cat(...central),end=n=>cat(le(0x06054b50),le(0),short(local.length),short(local.length),le(cd.length),le(n),short(0));
+ let hash=await digest([body,cd,end(off)]);
+ const alg='RSASSA-PKCS1-v1_5',keys=await crypto.subtle.generateKey({name:alg,modulusLength:2048,publicExponent:bytes(1,0,1),hash:'SHA-256'},false,['sign','verify']);
+ const sign=async data=>new Uint8Array(await crypto.subtle.sign(alg,keys.privateKey,data));
+ const pub=new Uint8Array(await crypto.subtle.exportKey('spki',keys.publicKey));
+ const seq=(...a)=>der(48,...a),rsa=seq(der(6,bytes(42,134,72,134,247,13,1,1,11)),der(5)),cn=seq(der(49,seq(der(6,bytes(85,4,3)),der(12,ascii('Shortcut Maker Local')))));
+ const tbs=seq(der(2,bytes(1)),rsa,cn,seq(der(23,ascii('200101000000Z')),der(24,ascii('20991231235959Z'))),cn,pub);
+ const cert=seq(tbs,rsa,der(3,bytes(0),await sign(tbs)));
+ let id=le(0x0103),sd=cat(lp(lp(cat(id,lp(hash)))),lp(lp(cert)),lp(bytes()));
+ let signer=cat(lp(sd),lp(lp(cat(id,lp(await sign(sd))))),lp(pub));
+ let pair=cat(le(0x7109871a),lp(lp(signer))),size=long(pair.length+32);
+ let block=cat(size,long(pair.length),pair,size,ascii('APK Sig Block 42'));
+ return cat(body,block,cd,end(off+block.length));
+}
+async function generate(title,target,web,en,icon,banner){
+ let f=Object.fromEntries(Object.entries(template).map(([n,v])=>[n,Uint8Array.from(atob(v),c=>c.charCodeAt(0))]));
+ let pkg='al.nika.link.x'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
+ for(let n of ['AndroidManifest.xml','resources.arsc'])patch(f[n],'al.nika.link.x0000000000000000',pkg);
+ patch(f['AndroidManifest.xml'],'Z'.repeat(32),title,true);
+ f['assets/destination']=cat(bytes(+web),mutf(target),bytes(+en));
+ for(let [n,c] of Object.entries({icon,banner}))f['res/drawable-nodpi-v4/'+n+'.png']=new Uint8Array(await (await new Promise(r=>c.toBlob(r))).arrayBuffer());
+ return signApk(f);
+}
+const $=id=>document.getElementById(id),tr=(sq,en)=>english?en:sq;
+let english=new URLSearchParams(location.search).get('lang')==='en',web=true,images={},values=['',''],link,loading=0;
+function reset(){if(link)URL.revokeObjectURL(link);link=null;$('again').hidden=true;$('msg').textContent=''}
+function render(){
+ document.documentElement.lang=english?'en':'sq';
+ for(let [id,s] of Object.entries({lang:tr('English','Shqip'),nm:tr('Emri','Name'),web:tr('Faqe interneti','Website'),app:tr('Aplikacion','App'),dest:web?tr('Adresa e faqes','Website URL'):tr('Emri i paketës','Package name'),clear:tr('Pastro fotot','Reset images'),preview:tr('Pamja në TV','TV preview'),make:tr('Krijo dhe shkarko APK','Generate & Download APK'),hint:tr('Fotot janë opsionale. Mund të përdorësh JPG, PNG ose WebP.','Images are optional. Use JPG, PNG or WebP.')+' '+(web?tr('Faqja hapet në shfletuesin e TV-së.','Opens in the TV browser.'):tr('Aplikacioni duhet të jetë i instaluar në TV.','The app must already be installed on the TV.')),note:tr('Për Android TV 9+. APK-ja krijohet në këtë pajisje. Çdo shkarkim i ri krijon një shkurtore më vete.','For Android TV 9+. Built on this device. Each new build creates a separate shortcut.'),again:tr('Shkarko përsëri','Download again')}))$(id).textContent=s;
+ $('target').placeholder=web?'https://nika-apps.github.io':'com.example.app';
+ for(let id of ['web','app']){$(id).classList.toggle('on',(id==='web')===web);$(id).setAttribute('aria-pressed',(id==='web')===web)}
+ draw();
+}
+function draw(){
+ reset();let title=$('title').value.trim()||'NIKA APPS';
+ for(let [id,src] of [['icon',images.logo],['banner',images.wide]]){
+ let c=$(id),g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);
+ if(src){let sc=Math.min(w/src.width,h/src.height);if(id==='banner'){g.fillStyle='#07162c';g.fillRect(0,0,w,h)}g.drawImage(src,(w-src.width*sc)/2,(h-src.height*sc)/2,src.width*sc,src.height*sc);continue}
+ if(id==='icon'){g.fillStyle='#5df1bb';g.fillRect(0,0,w,h);g.strokeStyle='#061832';g.lineWidth=18;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(51,141);g.lineTo(141,51);g.moveTo(64,51);g.lineTo(141,51);g.lineTo(141,128);g.stroke()}
+ else{let grad=g.createLinearGradient(0,0,w,h);['#24d4ad','#123252','#061329','#0d2643','#10b390'].forEach((v,i)=>grad.addColorStop(i/4,v));g.fillStyle=grad;g.fillRect(0,0,w,h);g.drawImage($('icon'),260,56,120,120);g.fillStyle='white';g.textAlign='center';g.font='bold 56px sans-serif';g.fillText(title,320,264,590)}
+ }}
+$('lang').onclick=()=>{english=!english;render()};
+for(let id of ['web','app'])$(id).onclick=()=>{values[+web]=$('target').value;web=id==='web';$('target').value=values[+web];render()};
+$('title').oninput=draw;$('target').oninput=reset;
+for(let id of ['logo','wide'])$(id).onchange=async()=>{
+ let f=$(id).files[0];if(!f)return;
+ loading++;$('make').disabled=true;$(id).disabled=true;$('clear').disabled=true;
+ try{if(f.size>16000000)throw Error();let im=await createImageBitmap(f);if(im.width*im.height>32000000){im.close();throw Error()}images[id]?.close();images[id]=im;draw()}
+ catch{$('msg').textContent=tr('Provo një foto më të vogël JPG ose PNG.','Try a smaller JPG or PNG.')}
+ finally{$(id).value='';$(id).disabled=false;$('clear').disabled=$('make').disabled=!!(--loading)}
+};
+$('clear').onclick=()=>{for(let im of Object.values(images))im.close();images={};draw()};
+$('make').onclick=async()=>{
+ reset();let title=$('title').value.trim(),target=$('target').value.trim();
+ if(!title||/[\x00-\x1f]/.test(title))return $('title').focus();
+ if(web){try{let u=new URL(target.includes('://')?target:'https://'+target);if(!['http:','https:'].includes(u.protocol)||!u.hostname||u.username||u.password)throw Error();target=u.href}catch{return $('msg').textContent=tr('Kontrollo adresën.','Check the URL.')}}
+ else if(!/^[a-zA-Z]\w*(\.[a-zA-Z]\w*)+$/.test(target))return $('msg').textContent=tr('Kontrollo emrin e paketës.','Check the package name.');
+ let controls=document.querySelectorAll('input,button');controls.forEach(b=>b.disabled=true);
+ $('msg').textContent=tr('Po krijohet APK…','Creating APK…');
+ try{let apk=await generate(title,target,web,english,$('icon'),$('banner'));
+ let a=$('again');link=URL.createObjectURL(new Blob([apk],{type:'application/vnd.android.package-archive'}));a.href=link;a.download=title.replace(/[^\p{L}\p{N}_-]+/gu,'_')+'.apk';a.hidden=false;a.click();$('msg').textContent=tr('APK gati.','APK ready.')}
+ catch(e){console.error(e);$('msg').textContent=tr('Krijimi dështoi. Provo Chrome me HTTPS.','Build failed. Try Chrome over HTTPS.')}
+ finally{controls.forEach(b=>b.disabled=false)}
+};render();
+</script></html>
